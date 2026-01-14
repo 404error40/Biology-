@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>№2 зертханалық жұмыс</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0a2e0a; /* Қанық жасыл фон */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* АНЫҚ КӨРІНЕТІН ӨСІМДІКТЕР */
+        .leaf {
+            position: fixed;
+            background: linear-gradient(to top, #1b4d3e, #5eb344);
+            border-radius: 0 100% 0 100%;
+            opacity: 0.6; /* Мөлдірлікті азайттық, енді анық көрінеді */
+            z-index: 1;
+            transform-origin: bottom;
+            animation: sway 10s ease-in-out infinite alternate;
+        }
+        .l1 { left: -30px; bottom: -20px; width: 120px; height: 400px; transform: rotate(15deg); }
+        .l2 { right: -30px; bottom: -50px; width: 100px; height: 350px; transform: rotate(-15deg); animation-delay: -2s; }
+        .l3 { left: 10%; top: -50px; width: 60px; height: 200px; transform: rotate(190deg); opacity: 0.3; }
+
+        @keyframes sway {
+            from { transform: rotate(10deg) scale(1); }
+            to { transform: rotate(20deg) scale(1.05); }
+        }
+
+        /* ТҮЗУЛЕНГЕН КАРТОЧКА */
+        .main-card { 
+            background: #ffffff;
+            width: 90%;
+            max-width: 460px; 
+            border-radius: 40px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5); 
+            padding: 40px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .header-box { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #f0f0f0; padding-bottom: 20px; }
+        .lab-number { font-size: 1.5rem; color: #1b4d3e; font-weight: 800; margin: 0; }
+        .author { font-size: 1.1rem; color: #666; margin-top: 8px; display: block; }
+
+        .phase-container { display: flex; flex-direction: column; gap: 20px; }
+
+        .phase-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 25px;
+            background: #fdfdfd;
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+        }
+        .phase-card:hover { transform: translateX(10px); border-color: #5eb344; }
+
+        .phase-img {
+            width: 80px; height: 80px;
+            border-radius: 15px;
+            margin-right: 20px;
+            cursor: zoom-in;
+            object-fit: contain;
+            background: white;
+            flex-shrink: 0;
+            border: 1px solid #eee;
+        }
+
+        .text-content { flex-grow: 1; }
+        .phase-name { font-weight: bold; color: #1b4d3e; font-size: 1.1rem; display: block; margin-bottom: 4px; }
+        .phase-desc { font-size: 0.9rem; color: #444; line-height: 1.5; }
+
+        .summary { 
+            background: #f1f8e9; 
+            padding: 20px; 
+            border-radius: 25px; 
+            font-size: 0.95rem;
+            margin: 30px 0;
+            border-left: 8px solid #5eb344;
+            color: #1b4d3e;
+            line-height: 1.5;
+        }
+
+        /* ПІКІРЛЕР БӨЛІМІ */
+        .feedback-area {
+            background: #f9fbf9;
+            padding: 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+        }
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; margin-bottom: 15px; }
+        .rating input { display: none; }
+        .rating label { font-size: 35px; color: #ddd; cursor: pointer; padding: 0 5px; }
+        .rating label:hover, .rating label:hover ~ label, .rating input:checked ~ label { color: #ffcc00; }
+
+        textarea {
+            width: 100%; height: 90px; border-radius: 20px; border: 1px solid #ddd;
+            padding: 15px; font-family: inherit; box-sizing: border-box; resize: none;
+            outline: none; transition: 0.3s;
+        }
+        textarea:focus { border-color: #5eb344; box-shadow: 0 0 10px rgba(94,179,68,0.1); }
+
+        .btn {
+            width: 100%; background: #2d5a27; color: white; border: none;
+            padding: 15px; border-radius: 20px; margin-top: 15px;
+            font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { background: #1e4d2b; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        .comment-box {
+            background: white; padding: 15px; border-radius: 20px; margin-top: 15px;
+            border: 1px solid #eee; animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* МОДАЛЬ */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.95);
+            align-items: center; justify-content: center;
+        }
+        .modal-img { max-width: 90%; max-height: 80%; border-radius: 10px; border: 3px solid white; }
+    </style>
+</head>
+<body>
+
+    <div class="leaf l1"></div>
+    <div class="leaf l2"></div>
+    <div class="leaf l3"></div>
+
+    <div class="main-card">
+        <div class="header-box">
+            <h1 class="lab-number">№2 зертханалық жұмыс</h1>
+            <span class="author">Орындаған: Оспан Рамазан 10 "А"</span>
+        </div>
+
+        <div class="phase-container">
+            <div class="phase-card">
+                <img src="prophase.png" alt="Профаза" class="phase-img" onclick="zoom(this)">
+                <div class="text-content">
+                    <span class="phase-name">Профаза</span>
+                    <span class="phase-desc">Хромосомалар шиыршықталып, ядро қабықшасы бұзылады.</span>
+                </div>
+            </div>
+
+            <div class="phase-card">
+                <img src="metaphase.png" alt="Метафаза" class="phase-img" onclick="zoom(this)">
+                <div class="text-content">
+                    <span class="phase-name">Метафаза</span>
+                    <span class="phase-desc">Хромосомалар жасуша экваторына тізіліп орналасады.</span>
+                </div>
+            </div>
+
+            <div class="phase-card">
+                <img src="anaphase.png" alt="Анафаза" class="phase-img" onclick="zoom(this)">
+                <div class="text-content">
+                    <span class="phase-name">Анафаза</span>
+                    <span class="phase-desc">Хроматидтер жасуша полюстеріне қарай тартылады.</span>
+                </div>
+            </div>
+
+            <div class="phase-card">
+                <img src="telophase.png" alt="Телофаза" class="phase-img" onclick="zoom(this)">
+                <div class="text-content">
+                    <span class="phase-name">Телофаза</span>
+                    <span class="phase-desc">Ядро қабықшасы түзіліп, екі жас жасушаға бөлінеді.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <b>Қорытынды:</b> Митоз — аналық жасушаның өзіне ұқсас екі жас жасушаға теңдей бөлінуі.
+        </div>
+
+        <div class="feedback-area">
+            <div class="rating">
+                <input type="radio" id="star5" name="star" value="5"><label for="star5">★</label>
+                <input type="radio" id="star4" name="star" value="4"><label for="star4">★</label>
+                <input type="radio" id="star3" name="star" value="3"><label for="star3">★</label>
+                <input type="radio" id="star2" name="star" value="2"><label for="star2">★</label>
+                <input type="radio" id="star1" name="star" value="1"><label for="star1">★</label>
+            </div>
+            <textarea id="commentTxt" placeholder="Мұғалімнің пікірін қалдырыңыз..."></textarea>
+            <button class="btn" onclick="save()">Пікір қалдыру</button>
+            <div id="commentList"></div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal" onclick="this.style.display='none'">
+        <img class="modal-img" id="modalImg">
+    </div>
+
+    <script>
+        function zoom(el) {
+            document.getElementById('modal').style.display = 'flex';
+            document.getElementById('modalImg').src = el.src;
+        }
+
+        function load() {
+            const list = JSON.parse(localStorage.getItem('labComments') || '[]');
+            document.getElementById('commentList').innerHTML = list.map(c => `
+                <div class="comment-box">
+                    <div style="color:#ffcc00; margin-bottom:5px;">${'★'.repeat(c.s)}</div>
+                    <div style="color:#333;">${c.t}</div>
+                </div>
+            `).join('');
+        }
+
+        function save() {
+            const t = document.getElementById('commentTxt').value;
+            const s = document.querySelector('input[name="star"]:checked');
+            if(!t || !s) return;
+            const list = JSON.parse(localStorage.getItem('labComments') || '[]');
+            list.unshift({t: t, s: s.value});
+            localStorage.setItem('labComments', JSON.stringify(list));
+            document.getElementById('commentTxt').value = '';
+            load();
+        }
+        window.onload = load;
+    </script>
+</body>
+</html>
